@@ -1,0 +1,74 @@
+{
+  "projects": [
+    {
+      "id": 1,
+      "title": "ERP Platform",
+      "company": "Infopace Management Pvt. Ltd.",
+      "year": "2023 — 2024",
+      "role": "Product Lead",
+      "tags": ["AI", "SaaS", "ERP", "0→1"],
+      "description": "Led the 0→1 development of an AI-powered internal ERP platform at Infopace. Defined the product vision, scoped features, coordinated engineering and design, and shipped the core modules that automated internal business operations — cutting manual overhead significantly across teams.",
+      "image": null,
+      "imageAlt": "ERP Platform — Infopace",
+      "imagePosition": "right",
+      "link": null,
+      "linkLabel": "View Project"
+    },
+    {
+      "id": 2,
+      "title": "Cohort Automation Platform",
+      "company": "Infopace Management Pvt. Ltd.",
+      "year": "2024 — Present",
+      "role": "Product Lead",
+      "tags": ["Automation", "SaaS", "Cohort Management"],
+      "description": "Built an automation platform to manage 10+ active startup cohorts simultaneously. Designed the entire product architecture and workflow automation system that streamlined cohort onboarding, milestone tracking, and reporting — reducing manual coordination effort by over 60%.",
+      "image": null,
+      "imageAlt": "Cohort Automation Platform",
+      "imagePosition": "left",
+      "link": null,
+      "linkLabel": "View Project"
+    },
+    {
+      "id": 3,
+      "title": "Market Potential Analysis Tool",
+      "company": "Infopace Management Pvt. Ltd.",
+      "year": "2024",
+      "role": "Product Manager",
+      "tags": ["AI", "Market Research", "SaaS", "Data"],
+      "description": "Scoped and drove the development of a SaaS tool that automates market potential analysis for businesses. The tool uses AI to synthesise market signals, size opportunities, and generate structured reports — enabling consultants to produce analysis 10x faster than manual research.",
+      "image": null,
+      "imageAlt": "Market Potential Analysis Tool",
+      "imagePosition": "right",
+      "link": null,
+      "linkLabel": "View Project"
+    },
+    {
+      "id": 4,
+      "title": "DeckVerify — AI Pitch Deck Generator",
+      "company": "Solo Product Concept",
+      "year": "2025",
+      "role": "Founder / Product Designer",
+      "tags": ["AI", "Startup Tool", "0→1", "Personal Project"],
+      "description": "Independently conceptualised and prototyped DeckVerify — an AI-powered pitch deck generator that goes beyond templating by incorporating live data verification and registry checks. Built a fully interactive HTML prototype to validate the concept with potential co-founders.",
+      "image": null,
+      "imageAlt": "DeckVerify — AI Pitch Deck Generator",
+      "imagePosition": "left",
+      "link": null,
+      "linkLabel": "View Prototype"
+    },
+    {
+      "id": 5,
+      "title": "Wireless EV Charging System",
+      "company": "Jain (Deemed-to-be) University",
+      "year": "2022 — 2023",
+      "role": "Research Engineer",
+      "tags": ["Hardware", "Embedded Systems", "IoT", "Patent"],
+      "description": "Designed and built a wireless electric vehicle charging system using resonant inductive coupling. The project resulted in a registered patent and a published research paper — demonstrating strong hands-on engineering capability that now informs how I approach hardware-adjacent product decisions.",
+      "image": null,
+      "imageAlt": "Wireless EV Charging System",
+      "imagePosition": "right",
+      "link": null,
+      "linkLabel": "View Publication"
+    }
+  ]
+}

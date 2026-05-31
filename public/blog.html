@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog &amp; Articles — Aakansha Maurya</title>
+  <meta name="description" content="Articles and writing by Aakansha Maurya on product management, AI, strategy, and Lean Six Sigma.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <div id="nav-root"></div>
+
+  <div class="site-wrapper">
+    <main class="main-content">
+
+      <!-- ====================================================
+           BLOG PAGE HEADER
+           ==================================================== -->
+      <div class="page-header">
+        <div class="page-header-eyebrow">Thinking out loud</div>
+        <h1 class="page-header-title">Blog &amp; Articles</h1>
+        <p class="page-header-desc">
+          Writing about product management, AI, Lean Six Sigma, startups, and strategy.
+          Articles pulled live from Medium — and LinkedIn posts linked directly.
+        </p>
+      </div>
+
+
+      <!-- ====================================================
+           MEDIUM ARTICLES (loaded from backend API)
+           These appear automatically as you publish on Medium.
+           No editing needed here — just publish on Medium!
+           ==================================================== -->
+      <section class="section" id="medium-section">
+        <div class="articles-section-title">From Medium</div>
+
+        <!-- Loading state shown while fetching -->
+        <div id="medium-loading" class="loading-area">
+          <div class="spinner"></div>
+          Fetching latest articles…
+        </div>
+
+        <!-- Articles grid rendered by JS -->
+        <div class="card-grid" id="medium-grid" style="display:none;"></div>
+
+        <!-- Error fallback -->
+        <div id="medium-error" style="display:none;" class="section">
+          <p class="text-muted" style="padding:0 var(--content-pad);">
+            Could not load Medium articles right now. 
+            <a href="https://medium.com/@aakansha.maurya57" class="text-accent" style="border-bottom:1px solid;">
+              Visit Medium directly →
+            </a>
+          </p>
+        </div>
+      </section>
+
+
+      <!-- ====================================================
+           LINKEDIN ARTICLES
+           ✏️ TO ADD A LINKEDIN POST/ARTICLE:
+           Copy one .card block and fill in:
+             - card-eyebrow: date
+             - card-title: article title
+             - card-snippet: 2-3 sentence summary
+             - the href on the anchor tag: paste the LinkedIn URL
+
+           LinkedIn article links open directly in the browser.
+           ==================================================== -->
+      <section class="section section--dark" id="linkedin-section">
+        <div class="articles-section-title">From LinkedIn</div>
+
+        <div class="card-grid" id="linkedin-grid">
+
+          <!-- ✏️ LINKEDIN ARTICLE — copy this block to add more -->
+          <a href="https://www.linkedin.com/in/aakanshamaurya" class="card" style="text-decoration:none;">
+            <div class="card-eyebrow">LinkedIn Article</div>
+            <h3 class="card-title">Add your LinkedIn articles here</h3>
+            <p class="card-snippet">
+              Replace this placeholder with a real LinkedIn article. Paste the article URL
+              into the href on this &lt;a&gt; tag, then update the title and summary above.
+              Articles open directly in the browser.
+            </p>
+            <div class="card-meta">✏️ Edit blog.html · LinkedIn Articles section</div>
+            <span class="card-link">
+              Read on LinkedIn
+              <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+            </span>
+          </a>
+
+          <!-- ✏️ PASTE ANOTHER LINKEDIN ARTICLE BLOCK HERE -->
+
+        </div><!-- /card-grid -->
+      </section>
+
+
+      <!-- ====================================================
+           FOOTER
+           ==================================================== -->
+      <footer class="footer">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <div class="logo-mark" aria-hidden="true">AM</div>
+            <p>Product Manager based in Bangalore, building AI-powered SaaS tools and helping startups grow.</p>
+          </div>
+          <div class="footer-col">
+            <h6>Navigation</h6>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/about">About</a></li>
+              <li><a href="/blog">Blog / Articles</a></li>
+              <li><a href="/casestudy">Case Study</a></li>
+              <li><a href="/projects">Projects</a></li>
+              <li><a href="/contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h6>Connect</h6>
+            <ul>
+              <li><a href="https://www.linkedin.com/in/aakanshamaurya">LinkedIn</a></li>
+              <li><a href="https://github.com/Aakansha7">GitHub</a></li>
+              <li><a href="https://medium.com/@aakansha.maurya57">Medium</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h6>Location</h6>
+            <ul>
+              <li><a href="/contact">Bangalore, India</a></li>
+              <li><a href="mailto:aakansha.maurya@email.com">Email Me</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>Made with intention by <a href="/">Aakansha "AM" Maurya</a> &nbsp;|&nbsp; © 2025</p>
+          <p>Connect on <a href="https://www.linkedin.com/in/aakanshamaurya">LinkedIn</a></p>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="/js/nav.js"></script>
+  <script src="/js/main.js"></script>
+
+  <!-- ============================================================
+       BLOG PAGE JAVASCRIPT
+       Fetches Medium articles from the backend and renders cards.
+       You don't need to edit this.
+       ============================================================ -->
+  <script>
+    async function loadMediumArticles() {
+      const grid    = document.getElementById('medium-grid');
+      const loading = document.getElementById('medium-loading');
+      const errEl   = document.getElementById('medium-error');
+
+      try {
+        const res  = await fetch('/api/articles');
+        const data = await res.json();
+
+        loading.style.display = 'none';
+
+        if (!data.success || !data.articles.length) {
+          errEl.style.display = 'block';
+          return;
+        }
+
+        // Build a card for each article
+        grid.innerHTML = data.articles.map(article => {
+          const date = article.date
+            ? new Date(article.date).toLocaleDateString('en-GB', { year:'numeric', month:'short', day:'numeric' })
+            : '';
+          const cats = (article.categories || []).slice(0, 3).join(' · ');
+          const thumb = article.thumbnail
+            ? `<img src="${escHtml(article.thumbnail)}" alt="" class="card-thumb" loading="lazy">`
+            : '';
+
+          return `
+            <a href="${escHtml(article.link)}" class="card" style="text-decoration:none;" target="_blank" rel="noopener">
+              ${thumb}
+              <div class="card-eyebrow">${escHtml(date)}${cats ? ' · ' + escHtml(cats) : ''}</div>
+              <h3 class="card-title">${escHtml(article.title)}</h3>
+              <p class="card-snippet">${escHtml(article.snippet)}</p>
+              <span class="card-link">
+                Read on Medium
+                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+              </span>
+            </a>
+          `;
+        }).join('');
+
+        grid.style.display = 'grid';
+
+        // Trigger scroll animations on the new cards
+        document.querySelectorAll('.card').forEach(el => el.classList.add('anim'));
+        if (window.initScrollReveal) initScrollReveal();
+
+      } catch (err) {
+        loading.style.display = 'none';
+        errEl.style.display   = 'block';
+        console.error('Failed to load articles:', err);
+      }
+    }
+
+    // Simple HTML escaping to prevent XSS from RSS content
+    function escHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    document.addEventListener('DOMContentLoaded', loadMediumArticles);
+  </script>
+
+</body>
+</html>

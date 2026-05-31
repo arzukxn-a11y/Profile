@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Studies — Aakansha Maurya</title>
+  <meta name="description" content="In-depth product case studies by Aakansha Maurya — how problems were identified, approached, and solved.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+
+  <!-- ✏️ CASE STUDY PAGE EXTRA STYLES -->
+  <style>
+    /* Full case study detail panel */
+    .cs-panel {
+      display: none;
+      border-top: 1px solid var(--border);
+      animation: fadeSlideIn 0.4s ease forwards;
+    }
+    .cs-panel.is-open { display: block; }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .cs-panel-close {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 20px var(--content-pad);
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+      text-align: left;
+      background: var(--bg-surface);
+      transition: color var(--transition);
+    }
+    .cs-panel-close:hover { color: var(--accent); }
+    /* Index card hover — cursor pointer -->
+    .cs-index-card { cursor: pointer; }
+    .cs-index-card:hover .card-title { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <div id="nav-root"></div>
+
+  <div class="site-wrapper">
+    <main class="main-content">
+
+      <!-- ====================================================
+           CASE STUDY PAGE HEADER
+           ==================================================== -->
+      <div class="page-header">
+        <div class="page-header-eyebrow">Deep dives</div>
+        <h1 class="page-header-title">Case Studies</h1>
+        <p class="page-header-desc">
+          A look at real problems I've worked on — the context, the approach, the outcomes,
+          and what I learned. Click any card to expand the full case study.
+        </p>
+      </div>
+
+
+      <!-- ====================================================
+           CASE STUDY INDEX (cards loaded from backend)
+           These come from data/casestudies.json.
+           TO ADD A CASE STUDY: edit data/casestudies.json
+           ==================================================== -->
+      <section class="section" id="cs-index">
+
+        <!-- Loading state -->
+        <div id="cs-loading" class="loading-area">
+          <div class="spinner"></div>
+          Loading case studies…
+        </div>
+
+        <!-- Cards grid (filled by JS) -->
+        <div class="card-grid" id="cs-grid" style="display:none;"></div>
+
+      </section>
+
+
+      <!-- ====================================================
+           CASE STUDY DETAIL PANEL
+           Appears below the cards when one is clicked.
+           Filled by JS — no editing needed here.
+           ==================================================== -->
+      <div id="cs-detail-panel" class="cs-panel">
+
+        <!-- Close button -->
+        <button class="cs-panel-close" id="cs-close-btn" aria-label="Close case study">
+          ← Back to all case studies
+        </button>
+
+        <!-- Meta row -->
+        <div class="cs-meta-grid" id="cs-meta"></div>
+
+        <!-- Body content -->
+        <div class="cs-detail" id="cs-body"></div>
+
+      </div>
+
+
+      <!-- ====================================================
+           FOOTER
+           ==================================================== -->
+      <footer class="footer">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <div class="logo-mark" aria-hidden="true">AM</div>
+            <p>Product Manager based in Bangalore, building AI-powered SaaS tools and helping startups grow.</p>
+          </div>
+          <div class="footer-col">
+            <h6>Navigation</h6>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/about">About</a></li>
+              <li><a href="/blog">Blog / Articles</a></li>
+              <li><a href="/casestudy">Case Study</a></li>
+              <li><a href="/projects">Projects</a></li>
+              <li><a href="/contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h6>Connect</h6>
+            <ul>
+              <li><a href="https://www.linkedin.com/in/aakanshamaurya">LinkedIn</a></li>
+              <li><a href="https://github.com/Aakansha7">GitHub</a></li>
+              <li><a href="https://medium.com/@aakansha.maurya57">Medium</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h6>Location</h6>
+            <ul>
+              <li><a href="/contact">Bangalore, India</a></li>
+              <li><a href="mailto:aakansha.maurya@email.com">Email Me</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>Made with intention by <a href="/">Aakansha "AM" Maurya</a> &nbsp;|&nbsp; © 2025</p>
+          <p>Connect on <a href="https://www.linkedin.com/in/aakanshamaurya">LinkedIn</a></p>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="/js/nav.js"></script>
+  <script src="/js/main.js"></script>
+
+  <!-- ============================================================
+       CASE STUDY PAGE JAVASCRIPT
+       Fetches data/casestudies.json via /api/casestudies,
+       renders index cards, and handles click-to-expand detail.
+       You don't need to edit this — edit data/casestudies.json.
+       ============================================================ -->
+  <script>
+    let allCaseStudies = [];
+
+    // ---- Load and render the index cards ----
+    async function loadCaseStudies() {
+      const grid    = document.getElementById('cs-grid');
+      const loading = document.getElementById('cs-loading');
+
+      try {
+        const res  = await fetch('/api/casestudies');
+        const data = await res.json();
+        allCaseStudies = data.casestudies || [];
+
+        loading.style.display = 'none';
+
+        if (!allCaseStudies.length) {
+          grid.innerHTML = `<div class="empty-state">
+            <div class="empty-state-title">No case studies yet</div>
+            <p>Add case studies in <code>data/casestudies.json</code></p>
+          </div>`;
+          grid.style.display = 'grid';
+          return;
+        }
+
+        grid.innerHTML = allCaseStudies.map((cs, i) => `
+          <div class="card cs-index-card anim" data-id="${cs.id}" tabindex="0" role="button"
+               aria-label="Open case study: ${escHtml(cs.title)}">
+            <div class="card-eyebrow">${escHtml(cs.company)} · ${escHtml(cs.year)}</div>
+            <h3 class="card-title">${escHtml(cs.title)}</h3>
+            <p class="card-snippet">${escHtml(cs.subtitle)}</p>
+            <div class="card-tags">
+              ${(cs.tags||[]).map(t => `<span class="tag">${escHtml(t)}</span>`).join('')}
+            </div>
+            <span class="card-link">Read case study →</span>
+          </div>
+        `).join('');
+
+        grid.style.display = 'grid';
+
+        // Wire up click handlers
+        grid.querySelectorAll('.cs-index-card').forEach(card => {
+          card.addEventListener('click', () => openCaseStudy(parseInt(card.dataset.id)));
+          card.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') openCaseStudy(parseInt(card.dataset.id));
+          });
+        });
+
+      } catch (err) {
+        loading.innerHTML = `<p class="text-muted">Failed to load case studies. Check the server is running.</p>`;
+        console.error(err);
+      }
+    }
+
+    // ---- Open / expand a single case study ----
+    function openCaseStudy(id) {
+      const cs = allCaseStudies.find(c => c.id === id);
+      if (!cs) return;
+
+      const panel  = document.getElementById('cs-detail-panel');
+      const meta   = document.getElementById('cs-meta');
+      const body   = document.getElementById('cs-body');
+
+      // Build the meta bar
+      meta.innerHTML = `
+        <div class="cs-meta-item"><label>Role</label><span>${escHtml(cs.role)}</span></div>
+        <div class="cs-meta-item"><label>Company</label><span>${escHtml(cs.company)}</span></div>
+        <div class="cs-meta-item"><label>Year</label><span>${escHtml(cs.year)}</span></div>
+        <div class="cs-meta-item"><label>Duration</label><span>${escHtml(cs.duration)}</span></div>
+      `;
+
+      // Build the detail body
+      const learningsHTML = (cs.keyLearnings || []).map(l =>
+        `<li>${escHtml(l)}</li>`
+      ).join('');
+
+      const linkHTML = cs.link
+        ? `<a href="${escHtml(cs.link)}" class="btn btn-outline" style="margin-top:8px;">View Supporting Material ↗</a>`
+        : '';
+
+      body.innerHTML = `
+        <div class="section-eyebrow" style="margin-bottom:12px;">${escHtml(cs.company)} · ${escHtml(cs.year)}</div>
+        <h2 style="font-family:var(--font-heading);font-size:clamp(1.4rem,3vw,2.2rem);font-weight:300;
+                   text-transform:uppercase;letter-spacing:0.04em;color:var(--white);margin-bottom:8px;">
+          ${escHtml(cs.title)}
+        </h2>
+        <p style="color:var(--text-muted);margin-bottom:40px;">${escHtml(cs.subtitle)}</p>
+
+        <div class="cs-section">
+          <div class="cs-section-label">The Problem</div>
+          <p class="cs-body">${escHtml(cs.problem)}</p>
+        </div>
+
+        <div class="cs-section">
+          <div class="cs-section-label">The Approach</div>
+          <p class="cs-body">${escHtml(cs.approach)}</p>
+        </div>
+
+        <div class="cs-section">
+          <div class="cs-section-label">The Outcome</div>
+          <p class="cs-body">${escHtml(cs.outcome)}</p>
+        </div>
+
+        <div class="cs-section">
+          <div class="cs-section-label">Key Learnings</div>
+          <ul class="cs-learnings">${learningsHTML}</ul>
+        </div>
+
+        ${linkHTML}
+      `;
+
+      panel.classList.add('is-open');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ---- Close handler ----
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('cs-close-btn').addEventListener('click', () => {
+        document.getElementById('cs-detail-panel').classList.remove('is-open');
+        document.getElementById('cs-index').scrollIntoView({ behavior: 'smooth' });
+      });
+      loadCaseStudies();
+    });
+
+    function escHtml(str) {
+      return String(str||'')
+        .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Aakansha Maurya</title>
+  <meta name="description" content="Get in touch with Aakansha Maurya — Product Manager based in Bangalore.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <div id="nav-root"></div>
+
+  <div class="site-wrapper">
+    <main class="main-content">
+
+      <!-- ====================================================
+           CONTACT PAGE HEADER
+           ==================================================== -->
+      <div class="page-header">
+        <div class="page-header-eyebrow">Let's talk</div>
+        <h1 class="page-header-title">Get in Touch</h1>
+        <p class="page-header-desc">
+          Open to product conversations, collaboration, consulting enquiries,
+          and new opportunities. Fill in the form or reach out directly.
+        </p>
+      </div>
+
+
+      <!-- ====================================================
+           CONTACT GRID: info left, form right
+           ✏️ EDIT: update your email, LinkedIn, location below
+           ==================================================== -->
+      <section class="section">
+        <div class="contact-grid">
+
+          <!-- Left: contact info -->
+          <div class="anim">
+            <div class="section-eyebrow">Contact Details</div>
+            <h2 class="section-heading">Say hello</h2>
+
+            <!-- ✏️ CONTACT INFO ITEMS — edit values -->
+            <div class="contact-info-item">
+              <span class="contact-info-label">Email</span>
+              <span class="contact-info-value">
+                <!-- ✏️ Replace with your real email -->
+                <a href="mailto:aakansha.maurya@email.com">aakansha.maurya@email.com</a>
+              </span>
+            </div>
+
+            <div class="contact-info-item">
+              <span class="contact-info-label">LinkedIn</span>
+              <span class="contact-info-value">
+                <a href="https://www.linkedin.com/in/aakanshamaurya">linkedin.com/in/aakanshamaurya</a>
+              </span>
+            </div>
+
+            <div class="contact-info-item">
+              <span class="contact-info-label">GitHub</span>
+              <span class="contact-info-value">
+                <a href="https://github.com/Aakansha7">github.com/Aakansha7</a>
+              </span>
+            </div>
+
+            <div class="contact-info-item">
+              <span class="contact-info-label">Medium</span>
+              <span class="contact-info-value">
+                <a href="https://medium.com/@aakansha.maurya57">medium.com/@aakansha.maurya57</a>
+              </span>
+            </div>
+
+            <div class="contact-info-item">
+              <span class="contact-info-label">Location</span>
+              <span class="contact-info-value">Bangalore, Karnataka, India</span>
+            </div>
+
+            <!-- What I'm open to -->
+            <div style="margin-top:40px;">
+              <div class="section-eyebrow">Currently open to</div>
+              <div class="tag-list" style="margin-top:16px;">
+                <span class="tag">Product roles (PM / APM)</span>
+                <span class="tag">Consulting</span>
+                <span class="tag">Advisory</span>
+                <span class="tag">Speaking</span>
+                <span class="tag">Co-founder conversations</span>
+                <span class="tag">MBA opportunities</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: contact form -->
+          <div class="anim anim--delay-2">
+            <div class="section-eyebrow">Send a message</div>
+            <h2 class="section-heading">Write to me</h2>
+
+            <!-- The form submits via mailto (no server-side form processing needed) -->
+            <!-- To add server-side email: add a POST /api/contact route in server.js -->
+            <div id="contact-form" class="contact-form">
+
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="Jane Smith" required>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="jane@example.com" required>
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" placeholder="What's this about?">
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Your message…" required></textarea>
+              </div>
+
+              <div id="form-message" class="form-message" role="alert" aria-live="polite"></div>
+
+              <div class="form-submit">
+                <button type="button" onclick="submitContactForm()" class="btn btn-primary">
+                  Send Message →
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- ====================================================
+           FOOTER
+           ==================================================== -->
+      <footer class="footer">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <div class="logo-mark" aria-hidden="true">AM</div>
+            <p>Product Manager based in Bangalore, building AI-powered SaaS tools and helping startups grow.</p>
+          </div>
+          <div class="footer-col">
+            <h6>Navigation</h6>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/about">About</a></li>
+              <li><a href="/blog">Blog / Articles</a></li>
+              <li><a href="/casestudy">Case Study</a></li>
+              <li><a href="/projects">Projects</a></li>
+              <li><a href="/contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h6>Connect</h6>
+            <ul>
+              <li><a href="https://www.linkedin.com/in/aakanshamaurya">LinkedIn</a></li>
+              <li><a href="https://github.com/Aakansha7">GitHub</a></li>
+              <li><a href="https://medium.com/@aakansha.maurya57">Medium</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h6>Location</h6>
+            <ul>
+              <li><a href="/contact">Bangalore, India</a></li>
+              <li><a href="mailto:aakansha.maurya@email.com">Email Me</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>Made with intention by <a href="/">Aakansha "AM" Maurya</a> &nbsp;|&nbsp; © 2025</p>
+          <p>Connect on <a href="https://www.linkedin.com/in/aakanshamaurya">LinkedIn</a></p>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="/js/nav.js"></script>
+  <script src="/js/main.js"></script>
+
+  <!-- ============================================================
+       CONTACT FORM SCRIPT
+       Uses mailto as a no-backend fallback.
+       ✏️ Change the email address in the mailto line below.
+       ============================================================ -->
+  <script>
+    function submitContactForm() {
+      const name    = document.getElementById('name').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const msgEl   = document.getElementById('form-message');
+
+      // Basic validation
+      if (!name) { showMsg('error', 'Please enter your name.'); return; }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showMsg('error', 'Please enter a valid email address.'); return;
+      }
+      if (!message) { showMsg('error', 'Please write a message.'); return; }
+
+      // ✏️ Replace with your real email address
+      const yourEmail = 'aakansha.maurya@email.com';
+      const sub = subject || `Portfolio enquiry from ${name}`;
+      const body = `From: ${name} <${email}>\n\n${message}`;
+      window.location.href = `mailto:${yourEmail}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
+
+      showMsg('success', 'Opening your email client…');
+    }
+
+    function showMsg(type, text) {
+      const el = document.getElementById('form-message');
+      el.textContent = text;
+      el.className = `form-message ${type}`;
+      el.style.display = 'block';
+      setTimeout(() => el.style.display = 'none', 6000);
+    }
+  </script>
+
+</body>
+</html>

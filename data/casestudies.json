@@ -1,0 +1,64 @@
+{
+  "casestudies": [
+    {
+      "id": 1,
+      "title": "Building a Cohort Automation Platform from Scratch",
+      "subtitle": "How I led the 0→1 development of an operations tool that manages 10+ startup cohorts simultaneously",
+      "company": "Infopace Management",
+      "year": "2024",
+      "tags": ["Product Strategy", "Automation", "SaaS", "0→1"],
+      "duration": "6 months",
+      "role": "Product Lead",
+      "coverImage": null,
+      "problem": "Infopace was managing over 10 startup cohorts manually — using spreadsheets, email chains, and ad-hoc tools. This created massive coordination overhead, inconsistent tracking, and limited visibility into cohort progress.",
+      "approach": "I started with discovery interviews with the operations team to map pain points, then structured a phased roadmap: Phase 1 — cohort onboarding automation; Phase 2 — milestone tracking and alerts; Phase 3 — reporting dashboards.",
+      "outcome": "Shipped the MVP in 3 months. Reduced manual coordination effort by ~60%. The platform now supports 10+ concurrent cohorts with automated milestone tracking and standardised reporting.",
+      "keyLearnings": [
+        "Stakeholder alignment early prevents expensive rework late",
+        "Automation is only as good as the process it's automating — fix the process first",
+        "A PM's job in 0→1 is to make decisions fast with incomplete information"
+      ],
+      "link": null
+    },
+    {
+      "id": 2,
+      "title": "Scoping a Governance & Compliance SaaS Tool",
+      "subtitle": "Discovery and scoping for a law, compliance, and governance analysis tool for Indian SMEs",
+      "company": "Infopace Management",
+      "year": "2025",
+      "tags": ["Product Discovery", "Compliance", "B2B SaaS", "Legal Tech"],
+      "duration": "Ongoing",
+      "role": "Product Manager",
+      "coverImage": null,
+      "problem": "Indian SMEs struggle to navigate compliance requirements across multiple regulatory frameworks (GST, Companies Act, SEBI regulations). Legal consultation is expensive and inaccessible for most.",
+      "approach": "Conducted market research on existing compliance tools, interviewed 15+ SME founders to map the problem space, and drafted a comprehensive PRD covering MVP feature scope, target persona, and go-to-market hypothesis.",
+      "outcome": "Delivered a PRD and product brief that is now in active stakeholder review. The MVP scope focuses on automated compliance checklists and regulatory change alerts.",
+      "keyLearnings": [
+        "In regulated domains, trust is the product — users need to know the AI is accurate",
+        "Legal language is a UX problem — simplification is the core PM challenge here",
+        "Scoping for compliance requires deep domain collaboration with legal experts"
+      ],
+      "link": null
+    },
+    {
+      "id": 3,
+      "title": "Writing 80+ Business Proposals with a High Win Rate",
+      "subtitle": "How structured frameworks and data-backed narratives changed the way Infopace pitches to clients",
+      "company": "Infopace Management",
+      "year": "2023 — 2024",
+      "tags": ["Business Strategy", "Writing", "Go-to-Market", "Growth"],
+      "duration": "12+ months",
+      "role": "Project Associate – Product",
+      "coverImage": null,
+      "problem": "Infopace's business proposals were inconsistent in quality, structure, and persuasiveness — leading to lower conversion rates and longer sales cycles.",
+      "approach": "I built a proposal framework from first principles: problem framing → solution differentiation → evidence → clear ask. Applied Lean Six Sigma thinking to standardise the process and reduce variation in output quality.",
+      "outcome": "Authored 80+ proposals. Strong win rate improvement over the baseline. The framework is now the internal template used by the whole consulting team.",
+      "keyLearnings": [
+        "A good proposal is a product — it has a user (the client) and a job to do (earn trust)",
+        "Lean Six Sigma tools apply to knowledge work just as well as manufacturing",
+        "Standardising quality doesn't mean losing voice — structure enables creativity"
+      ],
+      "link": null
+    }
+  ]
+}

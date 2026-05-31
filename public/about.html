@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Aakansha Maurya</title>
+  <meta name="description" content="About Aakansha Maurya — Product Manager, Lean Six Sigma Black Belt, and engineering graduate from Jain University, Bangalore.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+
+  <!-- ✏️ ABOUT PAGE EXTRA STYLES — edit only if you want to tweak this page's layout -->
+  <style>
+    .about-page-hero {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 60px;
+      align-items: start;
+      padding: var(--section-pad) var(--content-pad);
+      border-bottom: 1px solid var(--border);
+    }
+    .about-page-photo {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .about-page-photo-wrap {
+      position: relative;
+    }
+    .about-page-photo-wrap::before {
+      content: '';
+      position: absolute;
+      top: -12px; left: -12px;
+      right: 12px; bottom: 12px;
+      border: 1px solid var(--accent);
+      pointer-events: none;
+      opacity: 0.35;
+    }
+    .credentials-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 40px;
+    }
+    .cred-item {
+      background: var(--bg);
+      padding: 28px 24px;
+    }
+    .cred-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .cred-value {
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1.4;
+    }
+    .cred-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .full-exp-list { padding: var(--section-pad) var(--content-pad); }
+    @media (max-width: 900px) {
+      .about-page-hero { grid-template-columns: 1fr; }
+      .about-page-photo { height: 320px; }
+      .credentials-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav injected by nav.js -->
+  <div id="nav-root"></div>
+
+  <div class="site-wrapper">
+    <main class="main-content">
+
+      <!-- ====================================================
+           ABOUT PAGE HEADER
+           ==================================================== -->
+      <div class="page-header">
+        <div class="page-header-eyebrow">The person behind the product</div>
+        <h1 class="page-header-title">About Me</h1>
+        <p class="page-header-desc">
+          Engineer, Product Manager, and lifelong learner — building things that matter at the
+          intersection of technology and business.
+        </p>
+      </div>
+
+
+      <!-- ====================================================
+           HERO: Photo + Story
+           Edit: the paragraph text, photo path
+           ==================================================== -->
+      <div class="about-page-hero">
+
+        <!-- Left: story text -->
+        <div class="anim">
+          <div class="section-eyebrow">My Story</div>
+          <h2 class="section-heading">From circuits to<br>product strategy</h2>
+
+          <!-- ✏️ EDIT THIS TEXT — it's your bio -->
+          <p style="margin-bottom:18px;">
+            I started my journey in Electronics and Communication Engineering with a
+            specialisation in Embedded Systems and Industrial IoT at Jain (Deemed-to-be) University,
+            Bangalore. That foundation — understanding hardware, systems, and how things are actually
+            built — shaped the way I think about product.
+          </p>
+          <p style="margin-bottom:18px;">
+            After graduating, I moved into data and machine learning at Tata Insights and Quants,
+            where I developed ML models achieving ~93% accuracy and improved image labelling
+            workflows by 35%. That experience showed me how powerful the right tool is when it's
+            built on the right data — and how often the real work is in the product design around
+            the model, not just the model itself.
+          </p>
+          <p style="margin-bottom:18px;">
+            Today I work as a Product Manager at Infopace Management, a business consulting and
+            growth acceleration firm in Bangalore. I've led the 0→1 development of two AI-powered
+            internal platforms, authored 80+ business proposals, managed 10+ startup cohorts, and
+            I'm currently scoping a Governance, Law &amp; Compliance SaaS tool.
+          </p>
+          <p>
+            I hold Lean Six Sigma Green Belt and Black Belt certifications — which means I bring
+            rigorous, data-driven process thinking to everything I touch. I'm also actively applying
+            to Monash University's Master of Business programme to deepen my strategic and global
+            business perspective.
+          </p>
+
+          <!-- Credential highlights grid -->
+          <div class="credentials-grid">
+
+            <!-- ✏️ EDIT CREDENTIALS — add/remove items as needed -->
+            <div class="cred-item">
+              <div class="cred-label">Current Role</div>
+              <div class="cred-value">Project Associate — Product</div>
+              <div class="cred-sub">Infopace Management Pvt. Ltd.</div>
+            </div>
+            <div class="cred-item">
+              <div class="cred-label">Education</div>
+              <div class="cred-value">B.Tech — ECE / Embedded IoT</div>
+              <div class="cred-sub">Jain (Deemed-to-be) University, 2023</div>
+            </div>
+            <div class="cred-item">
+              <div class="cred-label">Certifications</div>
+              <div class="cred-value">Lean Six Sigma<br>Green &amp; Black Belt</div>
+              <div class="cred-sub">ISEL Global</div>
+            </div>
+            <div class="cred-item">
+              <div class="cred-label">Location</div>
+              <div class="cred-value">Bangalore, India</div>
+              <div class="cred-sub">Open to remote &amp; global</div>
+            </div>
+
+          </div><!-- /credentials-grid -->
+
+          <div style="margin-top:32px;">
+            <a href="https://www.linkedin.com/in/aakanshamaurya" class="about-cta">Connect with me on LinkedIn →</a>
+          </div>
+        </div>
+
+        <!-- Right: photo -->
+        <div class="about-page-photo-wrap anim anim--delay-2">
+          <img
+            src="/assets/aakansha.jpg"
+            alt="Aakansha Maurya"
+            class="about-page-photo"
+            loading="lazy"
+          >
+        </div>
+
+      </div><!-- /about-page-hero -->
+
+
+      <!-- ====================================================
+           FULL EXPERIENCE LIST
+           Edit: add/remove .experience-item blocks below.
+           Copy an existing block to add a new role.
+           ==================================================== -->
+      <div class="full-exp-list section--dark">
+        <div class="section-eyebrow anim">Full Experience</div>
+        <h2 class="section-heading anim">Work History</h2>
+
+        <div class="experience-list" style="margin-top:32px;">
+
+          <!-- ✏️ EXPERIENCE ITEM — copy this block to add a role -->
+          <div class="experience-item anim">
+            <div class="exp-period">2023 — Present</div>
+            <div>
+              <div class="exp-role">Project Associate — Product</div>
+              <div class="exp-company">/ Infopace Management Pvt. Ltd., Bangalore</div>
+              <p class="exp-desc">
+                Leading 0→1 development of two AI-powered internal platforms (ERP system and
+                Cohort Automation Platform). Managing 10+ concurrent startup cohorts. Authored
+                80+ business proposals with a strong win rate. Currently scoping a Governance,
+                Law &amp; Compliance SaaS tool. Built a branded PRD template adopted as an
+                internal standard.
+              </p>
+              <div class="exp-tags">
+                <span class="exp-tag">Product Management</span>
+                <span class="exp-tag">AI/SaaS</span>
+                <span class="exp-tag">0→1</span>
+                <span class="exp-tag">Cohort Management</span>
+                <span class="exp-tag">Business Proposals</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ✏️ EXPERIENCE ITEM -->
+          <div class="experience-item anim anim--delay-1">
+            <div class="exp-period">2022 — 2023</div>
+            <div>
+              <div class="exp-role">Data &amp; ML Analyst Intern</div>
+              <div class="exp-company">/ Tata Insights and Quants</div>
+              <p class="exp-desc">
+                Developed machine learning models achieving ~93% classification accuracy.
+                Improved image labelling pipeline efficiency by 35% through model optimisation.
+                Worked with cross-functional teams on data strategy and analytics reporting.
+              </p>
+              <div class="exp-tags">
+                <span class="exp-tag">Machine Learning</span>
+                <span class="exp-tag">Data Science</span>
+                <span class="exp-tag">Python</span>
+                <span class="exp-tag">Image Classification</span>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /experience-list -->
+      </div>
+
+
+      <!-- ====================================================
+           EDUCATION & CREDENTIALS
+           Edit: university, degree, graduation year, certs
+           ==================================================== -->
+      <div class="section">
+        <div class="section-eyebrow anim">Qualifications</div>
+        <h2 class="section-heading anim">Education &amp; Certifications</h2>
+
+        <div class="experience-list" style="margin-top:32px;">
+
+          <!-- ✏️ EDUCATION ITEM -->
+          <div class="experience-item anim">
+            <div class="exp-period">2019 — 2023</div>
+            <div>
+              <div class="exp-role">B.Tech — Electronics &amp; Communication Engineering</div>
+              <div class="exp-company">/ Jain (Deemed-to-be) University, Bangalore</div>
+              <p class="exp-desc">
+                Specialisation in Embedded Systems and Industrial IoT. Published research on
+                wireless EV charging systems (registered patent). Projects include drone propulsion
+                redesign, smart parking system, and a neuroscience research study.
+              </p>
+              <div class="exp-tags">
+                <span class="exp-tag">Embedded Systems</span>
+                <span class="exp-tag">Industrial IoT</span>
+                <span class="exp-tag">Patent Holder</span>
+                <span class="exp-tag">Research Publication</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ✏️ CERTIFICATION ITEM -->
+          <div class="experience-item anim anim--delay-1">
+            <div class="exp-period">2023</div>
+            <div>
+              <div class="exp-role">Lean Six Sigma — Green Belt &amp; Black Belt</div>
+              <div class="exp-company">/ ISEL Global</div>
+              <p class="exp-desc">
+                Advanced certification in process improvement, data-driven decision making,
+                DMAIC methodology, and operational excellence. Applied LSS principles to
+                business proposal frameworks and product development workflows.
+              </p>
+              <div class="exp-tags">
+                <span class="exp-tag">DMAIC</span>
+                <span class="exp-tag">Process Improvement</span>
+                <span class="exp-tag">Quality Management</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ✏️ ADD MORE EDUCATION/CERTS: copy a block above and paste here -->
+
+        </div>
+      </div>
+
+
+      <!-- ====================================================
+           FOOTER (same on every page — if you change this,
+           also change it in all other HTML files, OR move it
+           into a shared include)
+           ==================================================== -->
+      <footer class="footer">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <div class="logo-mark" aria-hidden="true">AM</div>
+            <p>Product Manager based in Bangalore, building AI-powered SaaS tools and helping startups grow.</p>
+          </div>
+          <div class="footer-col">
+            <h6>Navigation</h6>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/about">About</a></li>
+              <li><a href="/blog">Blog / Articles</a></li>
+              <li><a href="/casestudy">Case Study</a></li>
+              <li><a href="/projects">Projects</a></li>
+              <li><a href="/contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h6>Connect</h6>
+            <ul>
+              <li><a href="https://www.linkedin.com/in/aakanshamaurya">LinkedIn</a></li>
+              <li><a href="https://github.com/Aakansha7">GitHub</a></li>
+              <li><a href="https://medium.com/@aakansha.maurya57">Medium</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h6>Location</h6>
+            <ul>
+              <li><a href="/contact">Bangalore, India</a></li>
+              <li><a href="mailto:aakansha.maurya@email.com">Email Me</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>Made with intention by <a href="/">Aakansha "AM" Maurya</a> &nbsp;|&nbsp; © 2025</p>
+          <p>Connect on <a href="https://www.linkedin.com/in/aakanshamaurya">LinkedIn</a></p>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="/js/nav.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

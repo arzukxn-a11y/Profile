@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Aakansha Maurya</title>
+  <meta name="description" content="Product and engineering projects by Aakansha Maurya — AI platforms, SaaS tools, hardware systems, and solo concepts.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <div id="nav-root"></div>
+
+  <div class="site-wrapper">
+    <main class="main-content">
+
+      <!-- ====================================================
+           PROJECTS PAGE HEADER
+           ==================================================== -->
+      <div class="page-header">
+        <div class="page-header-eyebrow">Things I've built</div>
+        <h1 class="page-header-title">Projects</h1>
+        <p class="page-header-desc">
+          A mix of professional product work, solo concepts, and engineering projects.
+          Each one taught me something different about building, shipping, and iterating.
+        </p>
+      </div>
+
+
+      <!-- ====================================================
+           PROJECTS — alternating layout (loaded from backend)
+           Data comes from data/projects.json.
+           TO ADD A PROJECT: edit data/projects.json
+           TO ADD AN IMAGE: put the file in public/assets/
+           and set the "image" field in JSON to e.g. "/assets/my-project.jpg"
+           ==================================================== -->
+      <div id="projects-loading" class="loading-area">
+        <div class="spinner"></div>
+        Loading projects…
+      </div>
+
+      <!-- Projects rendered here by JS in alternating work-section format -->
+      <div id="projects-container"></div>
+
+
+      <!-- ====================================================
+           FOOTER
+           ==================================================== -->
+      <footer class="footer">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <div class="logo-mark" aria-hidden="true">AM</div>
+            <p>Product Manager based in Bangalore, building AI-powered SaaS tools and helping startups grow.</p>
+          </div>
+          <div class="footer-col">
+            <h6>Navigation</h6>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/about">About</a></li>
+              <li><a href="/blog">Blog / Articles</a></li>
+              <li><a href="/casestudy">Case Study</a></li>
+              <li><a href="/projects">Projects</a></li>
+              <li><a href="/contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h6>Connect</h6>
+            <ul>
+              <li><a href="https://www.linkedin.com/in/aakanshamaurya">LinkedIn</a></li>
+              <li><a href="https://github.com/Aakansha7">GitHub</a></li>
+              <li><a href="https://medium.com/@aakansha.maurya57">Medium</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h6>Location</h6>
+            <ul>
+              <li><a href="/contact">Bangalore, India</a></li>
+              <li><a href="mailto:aakansha.maurya@email.com">Email Me</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>Made with intention by <a href="/">Aakansha "AM" Maurya</a> &nbsp;|&nbsp; © 2025</p>
+          <p>Connect on <a href="https://www.linkedin.com/in/aakanshamaurya">LinkedIn</a></p>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="/js/nav.js"></script>
+  <script src="/js/main.js"></script>
+
+  <!-- ============================================================
+       PROJECTS PAGE JAVASCRIPT
+       Fetches /api/projects, renders alternating work-section
+       blocks — same layout as the home page featured projects.
+       You don't need to edit this — edit data/projects.json.
+       ============================================================ -->
+  <script>
+    async function loadProjects() {
+      const container = document.getElementById('projects-container');
+      const loading   = document.getElementById('projects-loading');
+
+      try {
+        const res  = await fetch('/api/projects');
+        const data = await res.json();
+        const projects = data.projects || [];
+
+        loading.style.display = 'none';
+
+        if (!projects.length) {
+          container.innerHTML = `<div class="section">
+            <p class="text-muted">No projects yet. Add some in <code>data/projects.json</code>.</p>
+          </div>`;
+          return;
+        }
+
+        container.innerHTML = projects.map((p, i) => {
+          const isReversed = i % 2 !== 0;
+          const numStr     = String(i + 1).padStart(2, '0');
+          const darkClass  = isReversed ? '' : ' section--dark';
+          const revClass   = isReversed ? ' reversed' : '';
+
+          const tagsHTML = (p.tags || [])
+            .map(t => `<span class="tag">${escHtml(t)}</span>`)
+            .join('');
+
+          const imageHTML = p.image
+            ? `<img src="${escHtml(p.image)}" alt="${escHtml(p.imageAlt || p.title)}" class="project-img" loading="lazy">`
+            : `<div class="work-image-placeholder">
+                 Add image here<br>
+                 <small>"image": "/assets/your-image.jpg"<br>in data/projects.json</small>
+               </div>`;
+
+          const linkHTML = p.link
+            ? `<a href="${escHtml(p.link)}" class="work-link" target="_blank" rel="noopener">
+                 ${escHtml(p.linkLabel || 'View Project')}
+                 <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+               </a>`
+            : `<span class="work-link" style="opacity:0.4;cursor:default;">Link coming soon</span>`;
+
+          return `
+            <section class="work-section${darkClass}${revClass}" id="project-${p.id}">
+              <div class="work-image-wrap">${imageHTML}</div>
+              <div class="work-info anim">
+                <div class="work-number">${numStr}</div>
+                <div class="work-company">${escHtml(p.company)} · ${escHtml(p.year)}</div>
+                <h3 class="work-title">${escHtml(p.title)}</h3>
+                <p class="work-desc">${escHtml(p.description)}</p>
+                <div class="work-tags">${tagsHTML}</div>
+                ${linkHTML}
+              </div>
+            </section>
+          `;
+        }).join('');
+
+        // Style all project images consistently
+        document.querySelectorAll('.project-img').forEach(img => {
+          img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+        });
+
+        // Trigger scroll animations on new elements
+        document.querySelectorAll('.anim').forEach(el => {
+          if (!el.classList.contains('in-view')) {
+            new IntersectionObserver(([entry], obs) => {
+              if (entry.isIntersecting) { el.classList.add('in-view'); obs.unobserve(el); }
+            }, { threshold: 0.12 }).observe(el);
+          }
+        });
+
+      } catch (err) {
+        loading.innerHTML = `<p class="text-muted" style="padding:40px var(--content-pad);">
+          Failed to load projects. Make sure the server is running (<code>node server.js</code>).
+        </p>`;
+        console.error(err);
+      }
+    }
+
+    function escHtml(str) {
+      return String(str||'')
+        .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    document.addEventListener('DOMContentLoaded', loadProjects);
+  </script>
+
+</body>
+</html>
